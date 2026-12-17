@@ -1,0 +1,51 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# IDE / редакторы
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Тесты и кэш
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# Сборка / дистрибутивы
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Логи
+*.log
+
+# Переменные окружения и секреты
+.env
+.env.local
+*.env
+
+# Отчёты и артефакты тестов
+allure-results/
+allure-report/
+test-results/
