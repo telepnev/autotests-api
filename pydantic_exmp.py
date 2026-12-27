@@ -1,21 +1,29 @@
-from pydantic import BaseModel, StrictBool
+from pydantic import BaseModel, EmailStr, Field
 
 
-class UserResponseModel(BaseModel):
-    id: str
-    username: str
-    email: str
-    is_active: bool
+class Address(BaseModel):
+    street_address: str
+    city: str
+    zip_code: str = Field(alias='zipCode')
 
 
-response = {
-    "id": "1",
-    "username": "username",
-    "email": "email",
-    "is_active": 0   # такаое пройдет
-    #"is_active": StrictBool  # уже не пройдет
+class User(BaseModel):
+    id: int
+    name: str
+    addresses: Address
+    email: EmailStr
+    is_active: bool = True
+
+user_data = {
+    "id": 1,
+    "name": "Evgen",
+    "email": "evgen@mail.ru",
+    "addresses": {
+        "street_address": "Mogaisk",
+        "city": "Mogaisk",
+        "zipCode": "777",
+    },
 }
+user = User(**user_data)
 
-user = UserResponseModel(**response)
-
-print(user.is_active)
+print(user.addresses.zip_code)
