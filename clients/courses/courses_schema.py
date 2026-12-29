@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field, ConfigDict
 
 from clients.files.files_schema import FileSchema
 from clients.users.users_schema import UserSchema
+from tools.fakers import fake_ru
 
 
 # Добавили описание структуры курса
@@ -36,13 +37,20 @@ class CreateCourseRequestSchema(BaseModel):
     """
     model_config = ConfigDict(populate_by_name=True)
 
-    title: str
-    max_score: int = Field(alias="maxScore")
-    min_score: int = Field(alias="minScore")
-    description: str
-    estimated_time: str = Field(alias="estimatedTime")
-    preview_file_id: str = Field(alias="previewFileId")
-    created_by_user_id: str = Field(alias="createdByUserId")
+    # Добавили генерацию случайного заголовка
+    title: str = Field(default_factory=fake_ru.sentence)
+    # Добавили генерацию случайного максимального балла
+    max_score: int = Field(alias="maxScore", default_factory=fake_ru.max_score)
+    # Добавили генерацию случайного минимального балла
+    min_score: int = Field(alias="minScore", default_factory=fake_ru.min_score)
+    # Добавили генерацию случайного описания
+    description: str = Field(default_factory=fake_ru.text)
+    # Добавили генерацию случайного предполагаемого времени прохождения курса
+    estimated_time: str = Field(alias="estimatedTime", default_factory=fake_ru.estimated_time)
+    # Добавили генерацию случайного идентификатора файла
+    preview_file_id: str = Field(alias="previewFileId", default_factory=fake_ru.uuid4)
+    # Добавили генерацию случайного идентификатора пользователя
+    created_by_user_id: str = Field(alias="createdByUserId", default_factory=fake_ru.uuid4)
 
 
 # Добавили описание структуры ответа на создание курса
@@ -59,10 +67,12 @@ class UpdateCourseRequestSchema(BaseModel):
     """
     model_config = ConfigDict(populate_by_name=True)
 
-    title: str | None = None
-    max_score: int | None = Field(default=None, alias="maxScore")
-    min_score: int | None = Field(default=None, alias="minScore")
-    description: str | None = None
-    preview_file_id: str | None = Field(default=None, alias="previewFileId")
-    created_by_user_id: str | None = Field(default=None, alias="createdByUserId")
-    estimated_time: str | None = Field(default=None, alias="estimatedTime")
+    title: str | None = Field(default_factory=fake_ru.sentence)
+    max_score: int | None = Field(alias="maxScore", default_factory=fake_ru.max_score)
+    min_score: int | None = Field(alias="minScore", default_factory=fake_ru.min_score)
+    description: str | None = Field(default_factory=fake_ru.text)
+    preview_file_id: str | None = Field(alias="previewFileId",
+                                        default_factory=fake_ru.uuid4)  # используем фэйк только для негативных тестов
+    created_by_user_id: str | None = Field(alias="createdByUserId",
+                                           default_factory=fake_ru.uuid4)  # используем фэйк только для негативных тестов
+    estimated_time: str | None = Field(alias="estimatedTime", default_factory=fake_ru.estimated_time)
